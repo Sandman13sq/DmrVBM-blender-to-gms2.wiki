@@ -1,6 +1,6 @@
 # DmrVBM Wiki
 
-# Quick Start Tutorial
+# Tutorial
 ### [Tutorial 0 - Info](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/tutorial/info)
 ### [Tutorial 1 - Triangle](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/tutorial/1)
 ### [Tutorial 2 - Loading Vertex Buffer](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/tutorial/2)
