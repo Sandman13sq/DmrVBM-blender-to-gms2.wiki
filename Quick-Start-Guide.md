@@ -20,22 +20,53 @@ The following code defines a vertex buffer using the above format:
 
 	vb_tri = vertex_create_buffer();
 	vertex_begin(vb_tri, vbf_simple); // Tell GMS to prepare for writing
-	
-	vertex_position_3d(vb_tri, -1, 0, 0); // First Vertex
+
+	vertex_position_3d(vb_tri, 100, 200, 0); // First Vertex
 	vertex_color(vb_tri, c_red, 1);
 	vertex_texcoord(vb_tri, 0, 0);
-	
-	vertex_position_3d(vb_tri, 1, 0, 0); // Second Vertex
+
+	vertex_position_3d(vb_tri, 300, 200, 0); // Second Vertex
 	vertex_color(vb_tri, c_green, 1);
 	vertex_texcoord(vb_tri, 0, 0);
-	
-	vertex_position_3d(vb_tri, 0, 2, 0); // Third Vertex
+
+	vertex_position_3d(vb_tri, 200, 100, 0); // Third Vertex
 	vertex_color(vb_tri, c_blue, 1);
 	vertex_texcoord(vb_tri, 0, 0);
-	
+
 	vertex_end(vb_tri); // Tell GMS that the vertex buffer is finished
 
-- When the format is no longer needed call `vertex_format_delete(<format>)` to free it from memory.
+To draw our vertex buffer, `vertex_submit()` is used to send the buffer to the GPU and render to the screen:
+
+	vertex_submit(vb_tri, pr_trianglelist, -1);	// Send VB to GPU to render
+
+A triangle should render to the screen with red on the bottom-left, green on the bottom-right, and blue on the top.
+[Image of triangle](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/images/tutorial0-triangle.png)
+
+When we are finished using our buffer and format, we call `vertex_delete_buffer()` and `vertex_format_delete()` respectively:
+
+	vertex_delete_buffer(vb_tri);
+	vertex_format_delete(vbf_simple);
+
+# Loading an Exported Vertex Buffer from Blender (Tutorial 2)
+Of course it's very tedious to write out vertex buffers by hand, so we'll use Blender to do the hard work for us.  
+
+Open Blender and install the DmrVBM Blender addon:
+- Go to Edit > Preferences > Add-ons.
+- Click on "Install" on the top right.
+- Navigate to the DmrVBM folder.
+- Click on DmrBlender_VBM.zip and click "Install Add-on".
+- Find the imported addon and enable it by clicking its checkbox.
+ - Type "dmr" in the search box if you don't see it.
+ - Make sure the "Community" box is highlighted on the top.
+- Click the settings box on the bottom-left and click
+  "Save Preferences" to keep the addon after closing Blender.
+- Close the Preferences Window.
 
 
+
+Since we exported from Blender we need to load the `.vb` file into GMS. Here is our first call from DmrVBM:
+
+    vb_axis = OpenVertexBuffer("axis.vb", vbf_simple); // Load "axis.vb" from file
+
+This returns a vertex buffer from a file, checking if the file is compressed or not first. 
 
