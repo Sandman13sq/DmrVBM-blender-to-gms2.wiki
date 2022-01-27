@@ -4,7 +4,7 @@
 ### .vbm
 - A collection of vertex buffers with optional armature data
 ### .trk
-- Action animation data that contains location, rotation, and scale tracks; evaluated matrices, and/or marker names.
+- Action animation data that contains tracks for location, rotation, and scale; evaluated matrices, and/or marker names.
 
 # Blender Addon
 - Install the addon through `Edit` > `Preferences` > `Add-ons` > `Install`
@@ -15,7 +15,7 @@
  - Both can do a `Batch Export` in the file dialog to export objects to multiple files.
 - Define your format in the file dialog before exporting
 
-# Game Maker Studio
+# Game Maker Studio 2
 - Import the package through `Tools` > `Import Local Package`
 - Select the DmrVBM.yymps file and open
 - Use "Replace All" if re-loading the package
