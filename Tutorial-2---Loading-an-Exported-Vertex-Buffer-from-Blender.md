@@ -1,4 +1,3 @@
-# Loading an Exported Vertex Buffer from Blender (Tutorial 2)
 Of course it's very tedious to write out vertex buffers by hand, so we'll use Blender to do the hard work for us.  
 
 Open Blender and install the DmrVBM Blender addon:
