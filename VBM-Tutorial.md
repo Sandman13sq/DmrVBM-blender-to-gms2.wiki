@@ -1,4 +1,4 @@
-# Quick Start Guide
+# VBM Guide
 
 This guide shows how to use create vertex buffers in GMS2, load vertex buffers using DmrVBM, and load VBM data using DmrVBM.  
 This guide will not cover everything there is about 3D modeling or development. It is designed to show you around the DmrVBM library.  
@@ -39,8 +39,8 @@ To draw our vertex buffer, `vertex_submit()` is used to send the buffer to the G
 
 	vertex_submit(vb_tri, pr_trianglelist, -1);	// Send VB to GPU to render
 
-A triangle should render to the screen with red on the bottom-left, green on the bottom-right, and blue on the top.
-[Image of triangle](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/images/tutorial0-triangle.png)
+A triangle should render to the screen with red on the bottom-left, green on the bottom-right, and blue on the top.  
+![Image of triangle](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/tutorial1-triangle.png)
 
 When we are finished using our buffer and format, we call `vertex_delete_buffer()` and `vertex_format_delete()` respectively:
 
@@ -62,7 +62,8 @@ Open Blender and install the DmrVBM Blender addon:
   "Save Preferences" to keep the addon after closing Blender.
 - Close the Preferences Window.
 
-
+The export panel should now appear in Properties > Scene Properties  
+![Scene Properties Panel](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/tutorial2-vbmpanel.png)
 
 Since we exported from Blender we need to load the `.vb` file into GMS. Here is our first call from DmrVBM:
 
