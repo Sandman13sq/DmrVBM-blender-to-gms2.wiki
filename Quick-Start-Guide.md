@@ -70,7 +70,7 @@ Animation Update Example:
 			matpose		// 1D Flat Array of object space transform matrices to give to shader
 			);
 	}
-	}
+
 
 
 Draw Example:
