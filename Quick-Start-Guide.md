@@ -36,7 +36,7 @@ Loading Example:
 	vbm_curly = new VBMData();
 	OpenVBM(vbm_curly, "curly_rigged.vbm", vbf_rigged);
 
-	// *Open TRK 
+	// Open TRK 
 	trk = new TRKData();
 	OpenTRK(trk, "wave.trk");
 
