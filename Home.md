@@ -1,8 +1,6 @@
-# DmrVBM Wiki
-
 # [Quick Start Guide](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/quick-start-guide)
 
-# DmrBlender_VBM (Blender Addon)
+# [DmrBlender_VBM (Blender Addon)](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/DmrBlender_VBM)
 - VB Exporter
 - VBM Exporter
 - Action Track Exporter
