@@ -1,11 +1,3 @@
-# File Types
-**.vb**
-- Vertex buffer data. Can be compressed beforehand.
-**.vbm**
-- A collection of vertex buffers with optional armature data
-**.trk**
-- Action animation data that contains tracks for location, rotation, and scale; evaluated matrices, and/or marker names.
-
 # Blender Addon
 - Install the addon through `Edit` > `Preferences` > `Add-ons` > `Install`
 - Select the DmrBlender_VBM.zip file, install, and enable the addon
@@ -89,3 +81,12 @@ Draw Example:
 
 
 
+# File Types
+**.vb**
+- Vertex buffer data. Can be compressed beforehand.  
+
+**.vbm**
+- A collection of vertex buffers with optional armature data  
+
+**.trk**
+- Action animation data that contains tracks for location, rotation, and scale; evaluated matrices, and/or marker names.  
