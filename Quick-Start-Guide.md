@@ -20,11 +20,11 @@
 - Select the DmrVBM.yymps file and open
 - Use "Replace All" if re-loading the package
 
-### OpenVertexBuffer(*filename*, *format*, *freeze=true*) 
+**OpenVertexBuffer(*filename*, *format*, *freeze=true*)**
 - Returns vertex buffer from file, checking for compression first.
-### OpenVBM(*outvbm*, *filename*, *format=-1*, *freeze=true*)
+**OpenVBM(*outvbm*, *filename*, *format=-1*, *freeze=true*)**
 - Populates given VBMData struct with data from file.  
-### OpenTRK(*outtrk*, *filename*)
+**OpenTRK(*outtrk*, *filename*)**
 - Populates given TRKData struct with data from file.  
 
 Loading Example:
