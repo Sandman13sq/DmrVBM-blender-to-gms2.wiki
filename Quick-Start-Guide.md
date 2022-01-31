@@ -1,9 +1,9 @@
 # File Types
-### .vb
+**.vb**
 - Vertex buffer data. Can be compressed beforehand.
-### .vbm
+**.vbm**
 - A collection of vertex buffers with optional armature data
-### .trk
+**.trk**
 - Action animation data that contains tracks for location, rotation, and scale; evaluated matrices, and/or marker names.
 
 # Blender Addon
