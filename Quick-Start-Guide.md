@@ -1,22 +1,47 @@
 # Blender Addon
 - Install the addon through `Edit` > `Preferences` > `Add-ons` > `Install`
-- Select the DmrBlender_VBM.zip file, install, and enable the addon
+- Select the DmrBlender_VBM.zip file, install, and enable the addon.
 - "Vertex Buffer Export" panel appears under Properties > Scene Properties
-- `Export VB` exports objects as one single vertex buffer
-- `Export VBM` exports objects as multiple vertex buffers in one file along with armature data
- - Both can do a `Batch Export` in the file dialog to export objects to multiple files.
-- Define your format in the file dialog before exporting
+- `Export VB` exports objects as one single vertex buffer.
+- `Export VBM` exports objects as multiple vertex buffers in one file along with armature data.
+    - Both can do a `Batch Export` in the file dialog to export objects to multiple files.
+- Define your format in the file dialog before exporting.
+
+### Vertex Attributes
+- `Position` (3 Floats) - Positions of vertices in world space.
+- `UVs` (2 Floats) - Texture coordinates of mesh loops.
+- `Normal` (3 Floats) - Normals of mesh loops. Uses split normals if present.
+- `Tangents` (3 Floats) - Tangents of mesh loops. Useful for normal mapping.
+- `Bitangents` (3 Floats) - Bitangents of mesh loops. Useful for normal mapping.  
+- `Color` (4 Floats) - Loop color values as floats. Order is RGBA.
+- `Color Bytes` (4 Bytes = Size of 1 Float) - Loop color values as bytes. Order is RGBA.
+- `Bone Indices` (4 Floats) - Corresponding bone indices for vertex groups as floats.
+- `Bone Index Bytes` (4 Bytes = Size of 1 Float) - Corresponding bone indices for vertex groups as bytes.
+- `Weights` (4 Floats) - Vertex weights set from vertex groups as floats.
+- `Weight Bytes` (4 Bytes = Size of 1 Float) - Vertex weights set from vertex groups as bytes.
+
+#### Notes
+* For attributes `UVs` and `Color` the target layer can be set per attribute.
+* Game Maker Studio 2's default shader uses `Position`, `Color Bytes`, and `UVs` as its vertex format.
+* Game Maker Studio 2 y-coordinates for UVs are 1 for bottom, 0 for top compared to Blender's 0 for bottom, 1 for top.
+    * The "Flip UVs" toggle under `== Show More Options ==` accounts for this.
+* Game Maker Studio 2 uses a y-down coordinate system as opposed to Blender's y-up.
+    * There are several ways to correct this, such as flipping the y-scale on export or in a shader in GMS2.
+
+---
 
 # Game Maker Studio 2
 - Import the package through `Tools` > `Import Local Package`
 - Select the DmrVBM.yymps file and open
 - Use "Replace All" if re-loading the package
 
-**OpenVertexBuffer(*filename*, *format*, *freeze=true*)**
+> **OpenVertexBuffer(*filename*, *format*, *freeze=true*)**  
 - Returns vertex buffer from file, checking for compression first.
-**OpenVBM(*outvbm*, *filename*, *format=-1*, *freeze=true*)**
-- Populates given VBMData struct with data from file.  
-**OpenTRK(*outtrk*, *filename*)**
+
+> **OpenVBM(*outvbm*, *filename*, *format=-1*, *freeze=true*)**  
+- Populates given VBMData struct with data from file.
+
+> **OpenTRK(*outtrk*, *filename*)**  
 - Populates given TRKData struct with data from file.  
 
 Loading Example:
