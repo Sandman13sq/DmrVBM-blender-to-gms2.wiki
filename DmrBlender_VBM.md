@@ -14,6 +14,8 @@
 
 ![Export Panel](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/tutorial2-vbmpanel.png)
 
+---
+
 # Vertex Buffer Export Dialog
 When ready to export a vertex buffer, click on `Export VB` or `Export VBM`. You will be presented with this dialog:  
 
@@ -21,14 +23,16 @@ When ready to export a vertex buffer, click on `Export VB` or `Export VBM`. You 
 
 Adjust the fields on the right side of the dialog to customize file export:
 ### Simple Options
-- **Collection** - Group of objects to export. This can be the currently selected objects, a collection in the current scene, or an export list (explanation further down in this guide).
+- **Collection** - Group of objects to export. This can be the currently selected objects, a collection in the current scene, or an export list.
 - **Batching** - Allows multiple file exports in one call. Can export by object name, mesh name, or by material.
-    - When doing batch export, filenames are a joined string based on batch type: "<filename><object/materialname>.vb"
+    - When doing batch export, filenames are a joined string based on batch type: "<filename><object/materialname>.vb(m)"
 - **Grouping** (VBM Only) - Join exported vertex buffer data by object or material.
 - **Delimiter** - Character that marks the end of a group or batched name. Data is joined by the final name.
     - For example, say the delimiter is set to a single hyphen '-'. If batching or grouping by material and two separate materials have names like "body-leg" and "body-arm", the final name for the vb data will be "body" for both, meaning their data will join together before exporting.
+- **Export Armature** (VBM Only) - Write armature data to VBM file. If off, bone count will be 0.
 - **Apply Armature** - Allows the `Armature` modifier to be applied when preparing vb data. 
     - Usually leave on for static exports, off for rigged exports (Using Bone Indices + Weights).
+- **Deform Only** - Only export bones with the `Deform` box checked.
 
 ### Vertex Attributes
 
