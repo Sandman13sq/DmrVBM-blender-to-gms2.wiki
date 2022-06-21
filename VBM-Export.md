@@ -20,7 +20,7 @@ When ready to export a vertex buffer, click on `Export VB` or `Export VBM`. You 
 ![Export Panel](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/vbm-wikidialog.png)
 
 Adjust the fields on the right side of the dialog to customize file export:
-### Simple Options
+> # Simple Options
 - **Collection** - Group of objects to export. This can be the currently selected objects, a collection in the current scene, or an export list.
 - **Batching** - Allows multiple file exports in one call. Can export by object name, mesh name, or by material.
     - When doing batch export, filenames are a joined string based on batch type: "<filename><object/materialname>.vb(m)"
@@ -32,7 +32,7 @@ Adjust the fields on the right side of the dialog to customize file export:
     - Usually leave on for static exports, off for rigged exports (Using Bone Indices + Weights).
 - **Deform Only** - Only export bones with the `Deform` box checked.
 
-### Vertex Attributes
+> # Vertex Attributes
 - `POSITION` (3* Floats) - Positions of vertices in world space.
 - `UV` (2 Floats) - Texture coordinates of mesh loops.
 - `NORMAL` (3 Floats) - Normals of mesh loops. Uses split normals if present.
@@ -53,7 +53,7 @@ Adjust the fields on the right side of the dialog to customize file export:
 - Target Vertex Group = `vgroupX`
 
 
-### More Options
+> # More Options
 - **Export Hidden** - Include hidden objects in target collection for export.
 - **Edges Only** - Export mesh as a wireframe without triangulation.
 - **Flip Normals** - Reverse winding order of faces to invert normals.
