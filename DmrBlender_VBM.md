@@ -12,14 +12,12 @@
 - Should be in the bottom area on the right of the screen. If not, the Editor Type can be set to Properties with the top left button of any area.
     - Shift + F7 also works.    
 
-![Export Panel](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/tutorial2-vbmpanel.png)
-
 ---
 
 # Vertex Buffer Export Dialog
-When ready to export a vertex buffer, click on `Export VB` or `Export VBM`. You will be presented with this dialog:  
+When ready to export a vertex buffer, click on `Export VB` or `Export VBM`. You will be presented with this dialog. (Window on right has `Show More Options` expanded):  
 
-![Export Panel](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/vbm-vbdialog0.png)
+![Export Panel](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/vbm-wikidialog.png)
 
 Adjust the fields on the right side of the dialog to customize file export:
 ### Simple Options
@@ -35,11 +33,45 @@ Adjust the fields on the right side of the dialog to customize file export:
 - **Deform Only** - Only export bones with the `Deform` box checked.
 
 ### Vertex Attributes
+- `POSITION` (3* Floats) - Positions of vertices in world space.
+- `UV` (2 Floats) - Texture coordinates of mesh loops.
+- `NORMAL` (3 Floats) - Normals of mesh loops. Uses split normals if present.
+- `TANGENT` (3 Floats) - Tangents of mesh loops. Useful for normal mapping.
+- `BITANGENT` (3 Floats) - Bitangents of mesh loops. Useful for normal mapping.  
+- `COLOR` (4* Floats) - Loop color values as floats. Order is RGBA.
+- `COLORBYTES` (4 Bytes = Size of 1 Float) - Loop color values as bytes. Order is RGBA.
+- `BONE` (4* Floats) - Corresponding bone indices for vertex groups as floats.
+- `BONEBYTES` (4 Bytes = Size of 1 Float) - Corresponding bone indices for vertex groups as bytes.
+- `WEIGHT` (4* Floats) - Vertex weights set from vertex groups as floats.
+- `WEIGHTBYTES` (4 Bytes = Size of 1 Float) - Vertex weights set from vertex groups as bytes.
+- `VERTEXGROUP` (1 Float) - Vertex weights from named vertex group. A default value can be set for objects without the named group.
+
+ For scripting, vertex attribute parameters are `vbfX`, with X being a number from 0 to 7. The following share the same rule:
+- Attribute Size = `attribsizeX`
+- Target Color Layer = `vclyrX`
+- Target UV Layer = `uvlyrX`
+- Target Vertex Group = `vgroupX`
 
 
 ### More Options
-
-# Action Export Dialog
-
-
-# Export Lists
+- **Export Hidden** - Include hidden objects in target collection for export.
+- **Edges Only** - Export mesh as a wireframe without triangulation.
+- **Flip Normals** - Reverse winding order of faces to invert normals.
+- **Flip UVs** - Flips the Y-coordinate of uvs so that 0.0 is the top of the image and 1.0 is the bottom. On by default for GMS2.
+- **Default Weight** - Default weight for Vertex Group attribute when an object does not contain the selected group.
+- **Color Source** - Default vertex color layer for the `COLOR` and `COLORBYTES` attributes. 
+    - Can be set to Render, Selected, or a specific layer.
+- **UV Source** - Default uv layer for the `UV` attribute.
+    - Can be set to Render, Selected, or a specific layer.
+- **Modifier Source** - Determines which modifiers will be enabled on export.
+    - **Viewport Only** - Only export modifiers visible in viewports.
+    - **Render Only** - Only export modifiers visible in renders.
+    - **Viewport or Render** - Export modifiers if they are visible in viewport or renders.
+    - **Viewport and Render** - Export modifiers only if they are visible in viewport and renders.
+    - **All** - Export all modifiers.
+- **Scale** - Vector to scale the exported model.
+- **Up Axis** - The "Up" direction of the model. Blender is +Z Up, GMS2 is -Y Up.
+- **Forward Axis** - The "Forward" direction of the model. Blender is +Y Forward, GMS2 is +Z Forward.
+- **Max Subdivisions** - Maximum number of subdivisions for Subdivision Surface modifier.\n(-1 for no limit).
+- **Compression** - Level of zlib compression to apply to export. 0 for no compression, -1 for default compression (5), 9 for max compression.
+    - No compression (0) will export without the zlib headers.
