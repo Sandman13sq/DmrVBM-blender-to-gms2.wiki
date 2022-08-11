@@ -70,7 +70,7 @@ Animation Update Example:
 	if (evaluate_poses == False)
 	{
 		// Use matrices for given frame
-		matpose = trk.framematrices[playbackposition*trk.framecount];
+		matpose = trk_animation.GetFrameMatricesByPosition(playbackposition);
 	}
 	// Evaluate matrices on the fly
 	else
