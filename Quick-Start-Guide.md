@@ -1,3 +1,5 @@
+## NOTE: 
+This has not been updated for v1.2, so information on the new TRKAnimator is not present. See [Tutorial 5](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/tree/main/vbm_tutorials/objects/obj_tutorial05_animation) in the GameMaker project.
 # Blender Addon
 - Install the addon through `Edit` > `Preferences` > `Add-ons` > `Install`
 - Select the DmrBlender_VBM.zip file, install, and enable the addon.
