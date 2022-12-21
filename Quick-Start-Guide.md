@@ -17,7 +17,8 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 ![Import Package](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_importvbm.gif)
 
 ## Blender - Load Addon and Export Model
-- In Blender, open a file with your desired model.
+- In Blender, open a file with your desired model. Preferably one with vertex colors since it's the easiest to display.
+	- Textured models require a small bit more work to display. See [Tutorial 5]()
 - Import DmrBlender_VBM addon.
 	- Preferences > Add-ons > Install
 	- Select DmrBlender_VBM.zip and click Install
@@ -30,7 +31,7 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 - In Scene properties, create a new Vertex Format with the `+` button in the `VBM Vertex Formats` panel under `VBM Export`
 - Name the new format "Color"
 - Click `Refresh Property Lists` to read valid strings for layer fields.
-- The default format given is the one that Game Maker's default shader uses.
+	- The default format generated is the one that Game Maker's default shader uses.
 
 ![Define Format](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_format.gif)
 
