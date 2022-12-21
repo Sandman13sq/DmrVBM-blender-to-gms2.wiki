@@ -1,126 +1,154 @@
-## NOTE: 
-This has not been updated for v1.2, so information on the new TRKAnimator is not present. See [Tutorial 5](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/tree/main/vbm_tutorials/objects/obj_tutorial05_animation) in the GameMaker project.
-# Blender Addon
-- Install the addon through `Edit` > `Preferences` > `Add-ons` > `Install`
-- Select the DmrBlender_VBM.zip file, install, and enable the addon.
-- "Vertex Buffer Export" panel appears under Properties > Scene Properties
-- `Export VB` exports objects as one single vertex buffer.
-- `Export VBM` exports objects as multiple vertex buffers in one file along with armature data.
-    - Both can do a `Batch Export` in the file dialog to export objects to multiple files by name.
-- `Export TRK` exports action transform and matrix data for animations.
-- Define your format in the file dialog before exporting.
+# == Importing model from Blender to Game Maker ==
 
-### Vertex Attributes
-- `Position` (3* Floats) - Positions of vertices in world space.
-- `UVs` (2 Floats) - Texture coordinates of mesh loops.
-- `UV Bytes` (2 Bytes = Size of 1/2 Float) - Texture coordinate values as bytes.
-- `Normal` (3 Floats) - Normals of mesh loops. Uses split normals if present.
-- `Tangents` (3 Floats) - Tangents of mesh loops. Useful for normal mapping.
-- `Bitangents` (3 Floats) - Bitangents of mesh loops. Useful for normal mapping.  
-- `Color` (4* Floats) - Loop color values as floats. Order is RGBA.
-- `Color Bytes` (4 Bytes = Size of 1 Float) - Loop color values as bytes. Order is RGBA.
-- `Bone Indices` (4* Floats) - Corresponding bone indices for vertex groups as floats.
-- `Bone Index Bytes` (4 Bytes = Size of 1 Float) - Corresponding bone indices for vertex groups as bytes.
-- `Weights` (4* Floats) - Vertex weights set from vertex groups as floats.
-- `Weight Bytes` (4 Bytes = Size of 1 Float) - Vertex weights set from vertex groups as bytes.
-- `Vertex Group` (1 Float) - Vertex weights from named vertex group. A default value can be set for objects without the named group.
+The purpose of this guide is to show the minimum effort needed to get a model from Blender showing up in a Game Maker project using DmrVBM.  
+This does NOT go into detail about the features of DmrVBM. See the other pages on the wiki for more information on the [Blender Addon]() or [GMS Package]().
 
-#### Notes
-* For attributes `UVs` and `Color` the target layer can be set per attribute.
-* For attributes `Position`, `Color`, `Bone Indices`, and `Weights` the number of floats to write can be adjusted.
-    * For example, 2D models can ignore the z-coordinate by setting the `Position` attribute size to 2.
-* Byte attributes (`UV Bytes`, `Color Bytes`, `Bone Bytes`, `Weight Bytes`) can be grouped together on export to fit as a color attribute.
-    * For example, Exporting `Bone Bytes` and `Weight Bytes` contiguously each with an attribute size of 2 can be accessed in a shader as a 4 byte color attribute. Bytes 0 and 1 (R and G) are the bone, and bytes 2 and 3 (B and A) are the weights.
-* Game Maker Studio 2's default shader uses `Position`, `Color Bytes`, and `UVs` as its vertex format.
-* Game Maker Studio 2 y-coordinates for UVs are 1 for bottom, 0 for top compared to Blender's 0 for bottom, 1 for top.
-    * The "Flip UVs" toggle under `== Show More Options ==` accounts for this.
-* Game Maker Studio 2 uses a y-down coordinate system as opposed to Blender's y-up.
-    * There are several ways to correct this, such as flipping the y-scale on export or via shaders in GMS2.
+## Game Maker - Create Project
+- Create a new Game Maker Project.
 
----
+![New GMS Project](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_newproject.gif)
 
-# Game Maker Studio 2
-- Import the package through `Tools` > `Import Local Package`
-- Select the DmrVBM.yymps file and open
-- Use "Replace All" if re-loading the package
+- Create an Object and place it in the default room.
 
-> **OpenVertexBuffer(*filename*, *format*, *freeze=true*)**  
-- Returns vertex buffer from file, checking for compression first.
+![New Object](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_object.gif)
 
-> **OpenVBM(*outvbm*, *filename*, *format=-1*, *freeze=true*)**  
-- Populates given VBMData struct with data from file.
+- Import the DmrVBM package.
 
-> **OpenTRK(*outtrk*, *filename*)**  
-- Populates given TRKData struct with data from file.  
+![Import Package](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_importvbm.gif)
 
-Loading Example:
+## Blender - Load Addon and Export Model
+- In Blender, open a file with your desired model.
+- Import DmrBlender_VBM addon.
+	- Preferences > Add-ons > Install
+	- Select DmrBlender_VBM.zip and click Install
+	- Click "Save Preferences" with the hamburger menu on the bottom-left
+- For extra debugging info, on the menu bar go to Window > Toggle System Console
+	- On MacOS, Blender has to be run from the terminal to see console output.
+  
+![Import Addon](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_addon.gif)
 
-	// Open Vertex Buffer
-	vb_axis = OpenVertexBuffer("axis.vb", vbf_simple);
+- In Scene properties, create a new Vertex Format with the `+` button in the `VBM Vertex Formats` panel under `VBM Export`
+- Name the new format "Color"
+- Click `Refresh Property Lists` to read valid strings for layer fields.
+- The default format given is the one that Game Maker's default shader uses.
 
-	// Open VBM
-	vbm_model= new VBMData();
-	OpenVBM(vbm_model, "model_rigged.vbm", vbf_rigged);
+![Define Format](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_format.gif)
 
-	// Open TRK 
-	trk_animation = new TRKData();
-	OpenTRK(trk_animation, "animation.trk");
+- In the 3D view or Outliner, select all objects that are part of your model.
+- Press the `Export VBM` button under Properties > `VBM Export`
+- Make sure your newly created format is active in the "Format" section.
+- In the dialog, navigate to your Game Maker Project's datafiles folder and save your model as "model.vbm"
+    - An message will appear at the bottom of the window when the export is complete
 
-Animation Update Example:
-	
-	// Use pre-evaluated matrices
-	if (evaluate_poses == False)
-	{
-		// Use matrices for given frame
-		matpose = trk_animation.GetFrameMatricesByPosition(playbackposition);
-	}
-	// Evaluate matrices on the fly
-	else
-	{
-		localpose = Mat4Array(VBM_MATPOSEMAX);
-		matpose = Mat4ArrayFlat(VBM_MATPOSEMAX);
-	
-		EvaluateAnimationTracks(
-			trk_animation,		// TRK data
-			playbackposition,	// Position in animation ([0-1] range)
-			TRK_Intrpl.linear,	// Type of interpolation for blending transforms
-			vbm_model.BoneNames(),	// Keys for mapping tracks to indices. 0 for index only
-			localpose		// 2D Array of matrices to write local transforms to
-			);
-	
-		CalculateAnimationPose(
-			vbm_model.BoneParentIndices(),		// Indices of parent bones for each bone
-			vbm_model.BoneLocalMatrices(),		// Bind pose local matrices for each bone
-			vbm_model.BoneInverseMatrices(),	// Inverse model matrices for each bone
-			localpose,	// 2D Array of local transform matrices
-			matpose		// 1D Flat Array of object space transform matrices to give to shader
-			);
-	}
+![Export VBM](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_export.gif)
+
+### Game Maker - Load Model and Render to Screen
+- Back to Game Maker, in the object's Create event, load your saved vbm file:
+```
+vbm = new VBMData();	// Initializes new vbm struct
+OpenVBM(vbm, "model.vbm");	// Reads vbm data from file
+```
+- Define projection and view matrices in the Create event too:
+```
+matproj = matrix_build_projection_perspective_fov(
+	50,	// Field of View
+	window_get_width()/window_get_height(),	// Pixel Aspect ratio. Dictates how tall drawn pixels are
+	1,	// Geometry BELOW this distance from the camera will not be drawn.
+	1000	// Geometry ABOVE this distance from the camera will not be drawn
+	);
+
+// Appropriate location differs per model size. Feel free to adjust
+matview = matrix_build_lookat(
+	0, -20, 10,	// Camera Location
+	0, 0, 0,	// Camera Direction Target. Where to look.
+	0, 0, 1		// Camera Up Vector
+	);
+```
+
+- In the Draw Event, set the projection and view matrices and submit your vbm.
+```
+matrix_set(matrix_projection, matproj);	// View > Screen
+matrix_set(matrix_view, matview);	// World > View
+
+vbm.Submit();	// Draw Model
+
+```
+![Object Events](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_objectevents.png)
+
+- Run the game with `F5` or the `Play` button.
+	- If you see *something* drawn on your screen, you're on track
+
+![First Run](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_firstrun.png)
+
+Game Maker's default GPU settings are designed for drawing sprites, so some changes are needed to fit 3D drawing purposes.
+- Add this to the start of the Draw event:
+```
+gpu_push_state();	// Save current GPU state
+gpu_set_zwriteenable(true);	// Enable writing to the depth buffer
+gpu_set_ztestenable(true);	// Sort fragments using depth buffer
+gpu_set_cullmode(cull_clockwise);	// Only draw front-facing triangles
+```
+- Add this to the end of the Draw event:
+```
+gpu_pop_state();	// Restore last saved GPU state
+```
+![Object Events 2](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_drawevent2.png)
+
+- Run the game with `F5` or the `Play` button.
+	- Your model should be visible, but mirrored.
+
+![GPU Render](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_gpu.png)
+
+- Game Maker works with a -Y Up coordinate system, which makes sense for 2D, but doesn't help for 3D.
+- For this guide's purposes, we can fix this by negating the aspect ratio for the projection matrix:
+```
+matproj = matrix_build_projection_perspective_fov(
+	50,	// Field of View
+	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Dictates how tall drawn pixels are. Negative for y-flip
+	1,	// Geometry BELOW this distance from the camera will not be drawn.
+	1000	// Geometry ABOVE this distance from the camera will not be drawn
+	);
+```
+
+![Y-Flip](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_yflip.png)
+
+We can transform the model by changing the world matrix:
+- In the Create event, add this line:
+```
+matwrld = matrix_build_identity();
+```
+- Add a Step event to the object and insert this block:
+```
+// Rotate model using program's time value
+matwrld = matrix_build(
+	0, 0, 0,
+	0, 0, current_time / 30,
+	1, 1, 1
+);
+```
+- In the Draw event, add this line before submitting the model:
+```
+matrix_set(matrix_world, matwrld);	// Model -> World
+```
+- And finally, add this line at the end of the Draw event, when all 3D rendering is complete:
+```
+matrix_set(matrix_projection, camera_get_proj_mat(view_camera[view_current]));	// Reset projection
+matrix_set(matrix_view, camera_get_view_mat(view_camera[view_current]));	// Reset view
+matrix_set(matrix_world, matrix_build_identity());	// Reset matrix for application surface drawing
+```
+
+![Object Events 3](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_objectevents2.png)
+
+- Running the game now should look more like what was exported in Blender.
+
+![Correct Run](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_rotation.gif)
+
+At this point, with a little bit of surface level linear algebra and trig along with sprite billboarding, you can start making your own DOOM clone, or retro RPG focused around monsters that can (theoretically) fit in your pocket. "Pouch-Mon", maybe.
+- Note that all of Game Maker's trigonometry functions (sine, cosine, matrix_build, etc.) calculate results with a -Y up coordinate system, as the origin of a room in GMS is at the top left.
+	- The Mat4 functions as part of the DmrVBM package calculates results with a +Y up coordinate system.
+
+If you have rigged models with an animation to demo, see below.
+# == Importing Animations From Blender to Game Maker ==
 
 
 
-Draw Example:
-
-	// Draw single vertex buffer
-	vertex_submit(vb_axis, pr_trianglelist, -1);
-	
-	// Set pose matrices
-	shader_set_uniform_matrix_array(u_matpose, matpose);
-	
-	// Draw all buffers in VBM
-	for (var i = 0; i < vbm_model.vbcount; i++)
-	{
-		vbm_model.SubmitVBIndex(i, pr_trianglelist, -1);
-	}
-
-
-
-# File Types
-**.vb**
-- Vertex buffer data. Can be compressed beforehand.  
-
-**.vbm**
-- A collection of vertex buffers with optional armature data  
-
-**.trk**
-- Action animation data that contains tracks for location, rotation, and scale; evaluated matrices, and/or marker names.  
