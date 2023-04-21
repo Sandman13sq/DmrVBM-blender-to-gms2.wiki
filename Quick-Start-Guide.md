@@ -1,3 +1,5 @@
+NOTE: This wiki page is a work-in-progress. Incomplete pages will link back to this guide
+
 # == Importing model from Blender to Game Maker ==
 
 The purpose of this guide is to show the minimum effort needed to get a model from Blender showing up in a Game Maker project using DmrVBM.  
