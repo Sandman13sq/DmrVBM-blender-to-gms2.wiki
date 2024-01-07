@@ -250,8 +250,8 @@ shader_reset();	// Reset to Native GM shader
 
 ---
 
-## Game Maker Code
-### Object Events
+# Game Maker Code
+## Object Events
 * Create Event
 ```
 /// @description 
