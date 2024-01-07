@@ -8,7 +8,7 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 ## Game Maker - Create Project
 - Create a new Game Maker Project.
 
-![New GMS Project](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_newproject.gif)
+![New GMS Project](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_newgame.gif)
 
 - Create an Object and place it in the default room.
 
