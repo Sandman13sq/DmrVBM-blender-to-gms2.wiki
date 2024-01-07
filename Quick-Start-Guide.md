@@ -156,7 +156,7 @@ If you have rigged models with an animation to demo, see below.
 ## Blender - Exporting Models with Animations
 
 - To export models with skeletal animations, they must be rigged beforehand
-        - VBM's soft bone limit is 128. This can be changed in the GMS 2 Package by setting the `VBM_MATPOSEMAX` macro in the `scr_vbm` script to a different value.
+	- VBM's soft bone limit is 128. This can be adjusted by changing the `VBM_MATPOSEMAX` macro in the `scr_dmrvbm` script to a different value.
 
 - Select your rig armature and set its action through the `Dope Sheet` area.
 - In DmrVBM under scene properties, click the push down arrow to add the action to the armature's action list.
@@ -164,15 +164,15 @@ If you have rigged models with an animation to demo, see below.
 ![Set Animation](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_setanim.gif)
 
 - To export bone indices and weights, the format must be updated to include them.
-        - Add a `Bone Indices` attribute to the format
-        - Add a `Weights` attribute to the format
+	- Add a `Bone Indices` attribute to the format
+	- Add a `Weights` attribute to the format
 
 ![Rig Attributes](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_rigattributes.gif)
 
 - Select the model objects and export the VBM file. The action should appear as part of the "Checkout" section
-        - Make sure that `Meshes`, `Skeleton`, and `Animations` are all enabled on the top of the dialog options
-        - The delimiter options trims names using hyphens ("-") by default, so "treat-walk" would become just "walk". 
-                - To disable this behavior, remove the hyphen from the delimiter options under the "Checkout" section of the export dialog
+	- Make sure that `Meshes`, `Skeleton`, and `Animations` are all enabled on the top of the dialog options
+	- The delimiter options trims names using hyphens ("-") by default, so "treat-walk" would become just "walk". 
+		- To disable this behavior, remove the hyphen from the delimiter options under the "Checkout" section of the export dialog
 
 ![Animation in Checkout](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_exportanim.gif)
 
@@ -244,7 +244,117 @@ shader_reset();	// Reset to Native GM shader
 ![Vertex Shader Code](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_shader.png)
 
 - Run the game
-        - If the model is in its base pose with no animation, either the animation did not get exported or the key used in `PlayAnimation()` was not found.
+	- If the model is in its base pose with no animation, either the animation did not get exported or the key used in `PlayAnimation()` was not found.
 
 ![Treat Walking](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_animation.gif)
+
+---
+
+## Game Maker Code
+### Object Events
+* Create Event
+```
+/// @description 
+
+vbm = OpenVBM("model.vbm");	// Opens and returns VBM struct
+animator = vbm.CreateAnimator();	// Instances an animator to animate vbm
+animator.PlayAnimation("walk");
+
+u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find uniform handle to set bone transforms
+
+matproj = matrix_build_projection_perspective_fov(
+	50,	// Field of View
+	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Negative for y-flip
+	0.2,	// Geometry BELOW this distance from the camera will not be drawn.
+	100	// Geometry ABOVE this distance from the camera will not be drawn
+	);
+
+// Appropriate location differs per model size. Feel free to adjust
+matview = matrix_build_lookat(
+	0, -3, 1,	// Camera Location
+	0, 0, 1,	// Camera Direction Target. Where to look.
+	0, 0, 1		// Camera Up Vector
+	);
+
+matwrld = matrix_build_identity();
+
+```
+
+* Step Event
+```
+/// @description 
+
+// Rotate model using program's time value
+matwrld = matrix_build(
+	0, 0, 0,
+	0, 0, current_time / 30,
+	1, 1, 1
+);
+
+animator.Update(1);	// Update model animation
+```
+
+* Draw Event
+```
+/// @description 
+
+gpu_push_state();	// Save current GPU state
+gpu_set_zwriteenable(true);	// Enable writing to the depth buffer
+gpu_set_ztestenable(true);	// Sort fragments using depth buffer
+gpu_set_cullmode(cull_clockwise);	// Only draw front-facing triangles
+
+matrix_set(matrix_projection, matproj);	// View > Screen
+matrix_set(matrix_view, matview);	// World > View
+matrix_set(matrix_world, matwrld);	// Model -> World
+
+shader_set(Shader1);	// Set active shader to bone shader
+shader_set_uniform_matrix_array(u_bonetransforms, animator.OutputPose());	// Sets uniform for shader
+
+vbm.Submit();	// Draw Model
+
+shader_reset();	// Reset to Native GM shader
+gpu_pop_state();	// Restore last saved GPU state
+
+matrix_set(matrix_projection, camera_get_proj_mat(view_camera[view_current]));	// Reset projection
+matrix_set(matrix_view, camera_get_view_mat(view_camera[view_current]));	// Reset view
+matrix_set(matrix_world, matrix_build_identity());	// Reset matrix for application surface drawing
+```
+
+* Vertex Shader 
+```
+/*
+	Not-so-simple skinned vertex shader
+*/
+attribute vec3 in_Position;                  // (x,y,z)
+attribute vec4 in_Colour;                    // (r,g,b,a)
+attribute vec2 in_TextureCoord;              // (u,v)
+attribute vec4 in_Bone;		// (b0,b1,b2,b3)
+attribute vec4 in_Weight;	// (w0,w1,w2,w3)
+
+varying vec2 v_vTexcoord;
+varying vec4 v_vColour;
+
+uniform mat4 u_bonetransforms[128];	// Passed in via shader_set_uniform_matrix_array()
+
+void main()
+{
+    vec4 object_space_pos = vec4( in_Position.x, in_Position.y, in_Position.z, 1.0);
+	
+	// Compose transform matrix out of weighted bone transforms
+	mat4 m = mat4(0.0);
+	for (int i = 0; i < 4; i++)
+	{
+		m += u_bonetransforms[ int(in_Bone[i]) ] * in_Weight[i];
+	}
+	
+	object_space_pos = m * object_space_pos; // Update vertex position
+	
+    gl_Position = gm_Matrices[MATRIX_WORLD_VIEW_PROJECTION] * object_space_pos;
+    
+    v_vColour = in_Colour;
+    v_vTexcoord = in_TextureCoord;
+}
+```
+
+
 
