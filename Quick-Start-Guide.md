@@ -14,22 +14,24 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 
 ![New Object](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_object.gif)
 
-- Import the DmrVBM package.
-        - Tools > Import Local Package
-        - Navigate to extracted folder and select DmrVBM_GameMaker.yymps
-        - Click `Add All`, then `Import`
-                - Re-importing the package will show an extra menu for overwriting scripts.
-                - Click `Replace All`, then `Import`
+- Import the DmrVBM package. 
+	- Tools > Import Local Package 
+	- Navigate to extracted folder and select DmrVBM_GameMaker.yymps 
+	- Click `Add All`, then `Import` 
+		- Re-importing the package will show an extra menu for overwriting scripts. 
+		- Click `Replace All`, then `Import` 
 
 ![Import Package](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_importvbm.gif)
 
 ## Blender - Load Addon and Export Model
 - In Blender, open a file with your desired model. Preferably one with vertex colors since it's the easiest to display.
-	- Textured models require a small bit more work to display. See [Tutorial 5]()
+	- Textured models require a step or two to display. See [Tutorial 4]()
+
 - Import DmrVBM_Blender addon.
 	- Preferences > Add-ons > Install
 	- Select DmrVBM_Blender.zip and click Install (**Do not unzip!**)
 	- Click "Save Preferences" with the hamburger menu on the bottom-left
+
 - For extra debugging info, on the menu bar go to Window > Toggle System Console
 	- On MacOS, Blender has to be run from the terminal to see console output.
   
@@ -43,7 +45,7 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 - Press the `Export VBM` button under Properties > `VBM Export`
 - Make sure your newly created format is active in the "Format" section.
 - In the dialog, navigate to your Game Maker Project's datafiles folder and save your model as "model.vbm"
-    - An message will appear at the bottom of the window when the export is complete
+    - A message will appear at the bottom of the window when the export is complete
 
 ![Export VBM](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_export.gif)
 
