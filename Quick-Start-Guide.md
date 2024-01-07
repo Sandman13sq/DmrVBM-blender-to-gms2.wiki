@@ -15,15 +15,20 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 ![New Object](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_object.gif)
 
 - Import the DmrVBM package.
+        - Tools > Import Local Package
+        - Navigate to extracted folder and select DmrVBM_GameMaker.yymps
+        - Click `Add All`, then `Import`
+                - Re-importing the package will show an extra menu for overwriting scripts.
+                - Click `Replace All`, then `Import`
 
 ![Import Package](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_importvbm.gif)
 
 ## Blender - Load Addon and Export Model
 - In Blender, open a file with your desired model. Preferably one with vertex colors since it's the easiest to display.
 	- Textured models require a small bit more work to display. See [Tutorial 5]()
-- Import DmrBlender_VBM addon.
+- Import DmrVBM_Blender addon.
 	- Preferences > Add-ons > Install
-	- Select DmrBlender_VBM.zip and click Install
+	- Select DmrVBM_Blender.zip and click Install (**Do not unzip!**)
 	- Click "Save Preferences" with the hamburger menu on the bottom-left
 - For extra debugging info, on the menu bar go to Window > Toggle System Console
 	- On MacOS, Blender has to be run from the terminal to see console output.
@@ -45,8 +50,7 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 ### Game Maker - Load Model and Render to Screen
 - Back to Game Maker, in the object's Create event, load your saved vbm file:
 ```
-vbm = new VBMData();	// Initializes new vbm struct
-OpenVBM(vbm, "model.vbm");	// Reads vbm data from file
+vbm = OpenVBM("model.vbm");	// Reads vbm data from file
 ```
 - Define projection and view matrices in the Create event too:
 ```
@@ -71,7 +75,6 @@ matrix_set(matrix_projection, matproj);	// View > Screen
 matrix_set(matrix_view, matview);	// World > View
 
 vbm.Submit();	// Draw Model
-
 ```
 ![Object Events](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_objectevents.png)
 
@@ -147,7 +150,98 @@ At this point, with a little bit of surface level linear algebra and trig along 
 - Note that all of Game Maker's trigonometry functions (sine, cosine, matrix_build, etc.) calculate results with a -Y up coordinate system, as the origin of a room in GMS is at the top left.
 
 If you have rigged models with an animation to demo, see below.
-# == Importing Animations From Blender to Game Maker ==
 
+### Blender - Exporting Models with Animations
 
+- To export models with skeletal animations, they must be rigged beforehand
+        - VBM's soft bone limit is 128. This can be changed in the GMS 2 Package by setting the `VBM_MATPOSEMAX` macro in the `scr_vbm` script to a different value.
 
+- Select your rig armature and set its action through the `Dope Sheet` area.
+- In DmrVBM under scene properties, click the push down arrow to add the action to the armature's action list.
+
+![Set Animation](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_setanim.gif)
+
+- To export bone indices and weights, the format must be updated to include them.
+        - Add a `Bone Indices` attribute to the format
+        - Add a `Weights` attribute to the format
+
+![Rig Attributes](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_rigattributes.gif)
+
+- Select the model objects and export the VBM file. The action should appear as part of the "Checkout" section
+        - Make sure that `Meshes`, `Skeleton`, and `Animations` are all enabled on the top of the dialog options
+        - The delimiter options trims names using hyphens ("-") by default, so "treat-walk" would become just "walk". 
+                - To disable this behavior, remove the hyphen from the delimiter options under the "Checkout" section of the export dialog
+
+![Animation in Checkout](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_exportanim.gif)
+
+### Game Maker - Drawing Models with Animations
+
+With an attribute format that differs from Game Maker's native format, a new shader is needed to draw the model.
+- Create a new shader in the Game Maker project, and copy the below shader code to the Vertex shader (.vsh). Fragment shader (.fsh) can be left alone
+
+```
+//
+//	Not-so-simple skinned vertex shader
+//
+attribute vec3 in_Position;                  // (x,y,z)
+attribute vec4 in_Colour;                    // (r,g,b,a)
+attribute vec2 in_TextureCoord;              // (u,v)
+attribute vec4 in_Bone;		// (b0,b1,b2,b3)
+attribute vec4 in_Weight;	// (w0,w1,w2,w3)
+
+varying vec2 v_vTexcoord;
+varying vec4 v_vColour;
+
+uniform mat4 u_bonetransforms[128];	// Passed in via shader_set_uniform_matrix_array()
+
+void main()
+{
+    vec4 object_space_pos = vec4( in_Position.x, in_Position.y, in_Position.z, 1.0);
+	
+	// Compose transform matrix out of weighted bone transforms
+	mat4 m = mat4(0.0);
+	for (int i = 0; i < 4; i++)
+	{
+		m += u_bonetransforms[ int(in_Bone[i]) ] * in_Weight[i];
+	}
+	
+	object_space_pos = m * object_space_pos; // Update vertex position
+	
+    gl_Position = gm_Matrices[MATRIX_WORLD_VIEW_PROJECTION] * object_space_pos;
+    
+    v_vColour = in_Colour;
+    v_vTexcoord = in_TextureCoord;
+}
+```
+
+- In the object's Create Event, add these lines after loading the model:
+```
+animator = vbm.CreateAnimator();	// Instances an animator to animate vbm
+animator.PlayAnimation("walk");	// <-- Name of your animation goes here
+
+u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find uniform handle to set bone transforms
+```
+
+- Add this to the Step Event:
+```
+animator.Update(1);	// Update model animation
+```
+
+- And finally, replace the `vbm.Submit()` line with this block:
+```
+shader_set(Shader1);	// Set active shader to bone shader
+shader_set_uniform_matrix_array(u_bonetransforms, animator.OutputPose());	// Sets uniform for shader
+
+vbm.Submit();	// Draw Model
+
+shader_reset();	// Reset to Native GM shader
+```
+
+![Object Events 3](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_objectevents3.png)
+
+![Vertex Shader Code](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_shader.png)
+
+- Run the game
+        - If the model is in its base pose with no animation, either the animation did not get exported or the key used in `PlayAnimation()` was not found.
+
+![Treat Walking](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_animation.gif)
