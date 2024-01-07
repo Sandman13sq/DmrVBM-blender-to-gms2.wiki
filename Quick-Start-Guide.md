@@ -47,7 +47,7 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 
 ![Export VBM](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_export.gif)
 
-### Game Maker - Load Model and Render to Screen
+## Game Maker - Load Model and Render to Screen
 - Back to Game Maker, in the object's Create event, load your saved vbm file:
 ```
 vbm = OpenVBM("model.vbm");	// Reads vbm data from file
@@ -151,7 +151,7 @@ At this point, with a little bit of surface level linear algebra and trig along 
 
 If you have rigged models with an animation to demo, see below.
 
-### Blender - Exporting Models with Animations
+## Blender - Exporting Models with Animations
 
 - To export models with skeletal animations, they must be rigged beforehand
         - VBM's soft bone limit is 128. This can be changed in the GMS 2 Package by setting the `VBM_MATPOSEMAX` macro in the `scr_vbm` script to a different value.
@@ -174,7 +174,7 @@ If you have rigged models with an animation to demo, see below.
 
 ![Animation in Checkout](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_exportanim.gif)
 
-### Game Maker - Drawing Models with Animations
+## Game Maker - Drawing Models with Animations
 
 With an attribute format that differs from Game Maker's native format, a new shader is needed to draw the model.
 - Create a new shader in the Game Maker project, and copy the below shader code to the Vertex shader (.vsh). Fragment shader (.fsh) can be left alone
@@ -245,3 +245,4 @@ shader_reset();	// Reset to Native GM shader
         - If the model is in its base pose with no animation, either the animation did not get exported or the key used in `PlayAnimation()` was not found.
 
 ![Treat Walking](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_animation.gif)
+
