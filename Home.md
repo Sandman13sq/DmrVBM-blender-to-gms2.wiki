@@ -5,7 +5,7 @@
 ---
 # Features
 
-## Blender Addon
+## Blender Add-On
 ### [Vertex Formats]()
 ### [Export Queues]()
 ### [Export Dialog]()
