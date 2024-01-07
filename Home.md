@@ -3,6 +3,7 @@
 # [Quick Start Guide](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/quick-start-guide)
 
 ---
+# Features
 
 ## Blender Addon
 ### [Vertex Formats]()
