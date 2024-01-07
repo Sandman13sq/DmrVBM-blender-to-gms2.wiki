@@ -145,7 +145,6 @@ matrix_set(matrix_world, matrix_build_identity());	// Reset matrix for applicati
 
 At this point, with a little bit of surface level linear algebra and trig along with sprite billboarding, you can start making your own DOOM clone, or retro RPG focused around monsters that can (theoretically) fit in your pocket. "Pouch-Mon", maybe.
 - Note that all of Game Maker's trigonometry functions (sine, cosine, matrix_build, etc.) calculate results with a -Y up coordinate system, as the origin of a room in GMS is at the top left.
-	- The Mat4 functions as part of the DmrVBM package calculates results with a +Y up coordinate system.
 
 If you have rigged models with an animation to demo, see below.
 # == Importing Animations From Blender to Game Maker ==
