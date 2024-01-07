@@ -31,7 +31,6 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 ![Import Addon](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_addon.gif)
 
 - In Scene properties, create a new Vertex Format with the `+` button in the `VBM Vertex Formats` panel under `VBM Export`
-- Name the new format "Color"
 
 ![Define Format](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_format.gif)
 
@@ -54,14 +53,14 @@ OpenVBM(vbm, "model.vbm");	// Reads vbm data from file
 matproj = matrix_build_projection_perspective_fov(
 	50,	// Field of View
 	window_get_width()/window_get_height(),	// Pixel Aspect ratio. Dictates how tall drawn pixels are
-	1,	// Geometry BELOW this distance from the camera will not be drawn.
-	1000	// Geometry ABOVE this distance from the camera will not be drawn
+	0.2,	// Geometry BELOW this distance from the camera will not be drawn.
+	100	// Geometry ABOVE this distance from the camera will not be drawn
 	);
 
 // Appropriate location differs per model size. Feel free to adjust
 matview = matrix_build_lookat(
-	0, -20, 10,	// Camera Location
-	0, 0, 0,	// Camera Direction Target. Where to look.
+	0, -3, 1,	// Camera Location
+	0, 0, 1,	// Camera Direction Target. Where to look.
 	0, 0, 1		// Camera Up Vector
 	);
 ```
@@ -105,9 +104,9 @@ gpu_pop_state();	// Restore last saved GPU state
 ```
 matproj = matrix_build_projection_perspective_fov(
 	50,	// Field of View
-	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Dictates how tall drawn pixels are. Negative for y-flip
-	1,	// Geometry BELOW this distance from the camera will not be drawn.
-	1000	// Geometry ABOVE this distance from the camera will not be drawn
+	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Negative for y-flip
+	0.2,	// Geometry BELOW this distance from the camera will not be drawn.
+	100	// Geometry ABOVE this distance from the camera will not be drawn
 	);
 ```
 
