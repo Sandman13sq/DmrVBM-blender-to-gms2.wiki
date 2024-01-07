@@ -1,14 +1,19 @@
+![Banner](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/raw/main/images/banner.png)
+
 # [Quick Start Guide](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/quick-start-guide)
 
-# [DmrBlender_VBM (Blender Addon)](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/DmrBlender_VBM)
-- VB Exporter
-- VBM Exporter
-- Action Track Exporter
-- Action Matrices Exporter
-- Blender FAQ
-# DmrVBM (GMS2 Package)
-- scr_dmr_vbm
-- scr_dmr_trk
-- scr_dmr_mat4
-- scr_dmr_quat
+---
+
+## Blender Addon
+### [Vertex Formats]()
+### [Export Queues]()
+### [Export Dialog]()
+### [Repeat Exports]() 
+
+## Game Maker Package
+### [VBM_Model]()
+### [VBM_Mesh]()
+### [VBM_Animation]()
+### [VBM_Animator]()
+### [VBM_Animator_Layer]()
 
