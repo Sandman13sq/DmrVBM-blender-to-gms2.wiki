@@ -3,10 +3,12 @@
 # [Quick Start Guide](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/quick-start-guide)
 
 ---
+* This wiki is still in development. Unfinished pages will link back to this page
+
 # Features
 
 ## Blender Add-On
-### [Vertex Formats]()
+### [Vertex Formats](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/vertex_formats)
 ### [Export Queues]()
 ### [Export Dialog]()
 ### [Repeat Exports]() 
