@@ -32,8 +32,6 @@ This does NOT go into detail about the features of DmrVBM. See the other pages o
 
 - In Scene properties, create a new Vertex Format with the `+` button in the `VBM Vertex Formats` panel under `VBM Export`
 - Name the new format "Color"
-- Click `Refresh Property Lists` to read valid strings for layer fields.
-	- The default format generated is the one that Game Maker's default shader uses.
 
 ![Define Format](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_format.gif)
 
