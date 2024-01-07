@@ -5,10 +5,10 @@
 ---
 
 ## Blender Addon
-##### * [Vertex Formats]()
-##### * [Export Queues]()
-##### * [Export Dialog]()
-##### * [Repeat Exports]() 
+### [Vertex Formats]()
+### [Export Queues]()
+### [Export Dialog]()
+### [Repeat Exports]() 
 
 ## Game Maker Package
 ### [VBM_Model]()
