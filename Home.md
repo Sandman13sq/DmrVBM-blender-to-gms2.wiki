@@ -8,9 +8,9 @@
 # Features
 
 ## Blender Add-On
+### [Export Dialog](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Dialog)
 ### [Vertex Formats](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Vertex-Formats)
-### [Export Queues](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Queues)
-### [Export Dialog]()
+### [Queues](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Queues)
 ### [Repeat Exports]() 
 
 ## Game Maker Package
