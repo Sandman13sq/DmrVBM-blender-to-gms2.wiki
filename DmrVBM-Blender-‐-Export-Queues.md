@@ -17,4 +17,12 @@ The top bar contains view options and buttons to organize.
 ## Queue List
 List of queues defined for the current scene.
 - The enabled checkbox allows the queue to be executed via the Top Bar buttons.
-- 
+- The field with the pose icon sets the armature to use in export. This includes the armature's children as well.
+- The field with the box icon sets the collection to use in export. This includes all of the collection's children objects.
+- Window icon opens the export dialog with the parameters from the queue applied.
+- The ★ star icon executes the queue with its parameters.
+
+## Active Queue
+Parameters for exporting queues.
+- Set the queue's group with the color icons to the right.
+- The filepath string is visible at the bottom of this section.
