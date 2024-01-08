@@ -9,7 +9,7 @@
 
 ## Blender Add-On
 ### [Vertex Formats](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/vertex_formats)
-### [Export Queues]()
+### [Export Queues](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/wiki/export_queues)
 ### [Export Dialog]()
 ### [Repeat Exports]() 
 
