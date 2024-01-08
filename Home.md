@@ -8,8 +8,8 @@
 # Features
 
 ## Blender Add-On
-### [Vertex Formats](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/Blender-%E2%80%90-Vertex-Formats)
-### [Export Queues](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/export_queues)
+### [Vertex Formats](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Vertex-Formats)
+### [Export Queues](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Queues)
 ### [Export Dialog]()
 ### [Repeat Exports]() 
 
