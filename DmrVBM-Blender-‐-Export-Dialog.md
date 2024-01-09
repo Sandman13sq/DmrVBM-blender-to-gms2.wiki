@@ -17,5 +17,19 @@ The contents of the model file can be set in the file export dialog. There are o
 - `Compression` sets the zlib compression level of the resulting file.
 	- 0 = No compression, 1 = Low compression, 9 = Max compression, -1 = Default compression (currently 5).
 - `Copy Textures` writes images found in mesh materials and writes them to the file location of the exported model.
+- `Collection` considers all objects in the given collection for checkout.
+- `Armature` considers armature object and all child objects of armature for checkout.
+	- If `Collection` is not set, `Armature` is used. If `Armature` is not set, all scene objects are used.
+- `Batching` sets the method to split files. Use to export multiple files in one export call.
+	- `No Batching` exports single file.
+	- `By Object Name` exports multiple files to "<filename><object_name>.vbm" by object.
+	- `By Mesh Name` exports multiple files to "<filename><mesh_name>.vbm" by mesh.
+	- `By Parent Armature` exports multiple files to "<filename><armature_name>.vbm" by armature.
+- `Grouping` sets the method to group meshes in VBM file.
+	- `By Object` exports meshes by object, the same order they appear in Blender's outliner.
+	- `By Frame` evaluates and exports meshes per frame using the scene's frame range. This can be used as an alternative to exporting animations, instead of using actions.
+- `Pose` sets the action to use for objects' parent armature when exporting. This is ignored if a bone-related attribute is used in vertex format.
 
+## Vertex Buffer Options
+- 
 
