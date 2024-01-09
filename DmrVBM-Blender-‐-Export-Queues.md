@@ -2,7 +2,9 @@
 
 ![Export Queues Panel](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki_exportqueues.png)
 
-This panel is used to design exports to execute ahead of time, so that files can be updated with one click. The queue field on the export dialog is used to update queue parameters.
+This panel is used to design exports to execute ahead of time, so that files can be updated with one click. The queue field on the export dialog is used to update queue parameters. 
+
+An example of use would be creating a queue group for common characters, one for each character's rig, another group for enemies, and another for a collection that uses common shapes.
 
 ## Top Bar
 The top bar contains view options and buttons to organize.
