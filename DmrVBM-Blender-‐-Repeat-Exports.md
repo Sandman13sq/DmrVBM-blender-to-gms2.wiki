@@ -9,7 +9,7 @@ When exporting outside of queues, calculated data can be set to save within the 
 - Following rows shows stored exports for the active object, active armature, and active collection.
 	- After exporting, the button will change to the path of the recent export.
 	- Click the ★ star icon to one-click export without the dialog window.
-- Caching and writing recent exports can be toggled on and off.
+- Caching and writing recent exports can be toggled on and off, and cleared with the `X` button.
 	- Enabling caching saves exported mesh data for the given format in the object.
 	- Enabling recent saves export dialog parameters in the object.
 - `Data Files Path` sets the starting path to prepend to exports.
