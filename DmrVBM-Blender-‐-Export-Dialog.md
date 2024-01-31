@@ -31,5 +31,29 @@ The contents of the model file can be set in the file export dialog. There are o
 - `Pose` sets the action to use for objects' parent armature when exporting. This is ignored if a bone-related attribute is used in vertex format.
 
 ## Vertex Buffer Options
-- 
+- Set the format to use for meshes on export.
+- `Pre Script` sets a script to run when processing each mesh **before** modifiers are applied.
+- `Post Script` sets a script to run when processing each mesh **after** modifiers are applied.
+- `Flip UVs` inverts the Y-coordinate of uvs for export. (uv.y = 1-uv.y for each uv)
+- `Fast VB Building` uses the depsgraph evaluated mesh for export instead of applying modifiers
+	- The depsgraph mesh is the same as what appears in the 3D view. Visible modifiers will be used.
+- `Use Cache` tests each mesh against the stored cache for changes, and skips calculation if data has not changed.
+	- Disabling this re-calculates mesh data every export.
+- `Alphanumeric Modifiers` applies modifiers if their name starts with a letter or number.
+	- Ex: `"Solidify"` will be applied, `!Solidify` will be skipped.
 
+## Skeleton Options
+- `Deform Only` includes only bones with the `use_deform` flag set.
+	- This includes support for complex rigs made with the Rigify addon.
+- `Add Zero Bone` inserts a bone in the zero position before the armature bones.
+
+## Checkout Options
+- Delimiter options trims exported data names.
+	- Name up to and including the first field is removed, and starting from the second field to the end is removed.
+	- Ex: If first field is "-" and second is ".", then "treat-wear.top" converts to "wear"
+	- Meshes with the same name are merged in export,
+	- If fields are empty, no name trimming is performed.
+- `Visible Only` only includes objects that are actively visible in export.
+- `Selected Only` only includes objects that are currently selected in export.
+- `Alphanumeric Only` only includes objects with names starting with a letter or number in export.
+- Following the checkout options is a review of files to be exported.
