@@ -21,7 +21,7 @@ List of queues defined for the current scene.
 - The enabled checkbox allows the queue to be executed via the Top Bar buttons.
 - The field with the pose icon sets the armature to use in export. This includes the armature's children as well.
 - The field with the box icon sets the collection to use in export. This includes all of the collection's children objects.
-- Window icon opens the export dialog with the parameters from the queue applied.
+- Window icon opens the [Export Dialog](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Dialog) with the parameters from the queue applied.
 - The ★ star icon executes the queue with its parameters.
 
 ## Active Queue
