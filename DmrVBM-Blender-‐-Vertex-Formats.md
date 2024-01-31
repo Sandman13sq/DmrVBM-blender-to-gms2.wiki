@@ -1,6 +1,6 @@
 # Vertex Formats
 
-![Vertex Formats Panel](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki_vertexformat.png)
+![Vertex Formats Panel](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki/wiki_vertexformat.png)
 
 When exporting a model, the attributes to write for each vertex can be customized in a format. Formats are saved per scene, and can be exported to and imported from JSON files.
 
