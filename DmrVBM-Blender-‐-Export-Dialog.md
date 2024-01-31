@@ -1,6 +1,6 @@
 # Export Dialog
 
-![Export Dialog](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki_dialog.png)
+![Export Dialog](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki/wiki_dialog.png)
 
 The contents of the model file can be set in the file export dialog. There are options for which objects to export, how to process meshes, skeleton, and action data; as well as a preview of what the exported file will contain. After desired options are set, click `Export VBM` to export the file.
 
