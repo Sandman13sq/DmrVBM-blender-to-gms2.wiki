@@ -1,6 +1,6 @@
 # Export Queues
 
-![Export Queues Panel](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki_exportqueues.png)
+![Export Queues Panel](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/wiki/wiki_exportqueues.png)
 
 This panel is used to design exports to execute ahead of time, so that files can be updated with one click. The queue field on the export dialog is used to update queue parameters. 
 
