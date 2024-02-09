@@ -12,6 +12,7 @@
 ### [Vertex Formats](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Vertex-Formats)
 ### [Queues](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Queues)
 ### [Repeat Exports](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Repeat-Exports) 
+### [Dissolve Tree](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Dissolve-Tree)
 
 ## Game Maker Package
 ### [VBM_Model](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-GameMaker-%E2%80%90-VBM_Model)
