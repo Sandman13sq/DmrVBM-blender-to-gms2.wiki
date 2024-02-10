@@ -25,7 +25,7 @@ For details on the features of DmrVBM, see the [DmrVBM Wiki](https://github.com/
 
 ## Blender - Load Addon and Export Model
 - In Blender, open a file with your desired model. Preferably one with vertex colors since it's the easiest to display.
-	- Textured models require a step or two to display. See [Tutorial 4]()
+	- Sprites can be used as textures using the `sprite_get_texture(sprite, subimage)` function.
 
 - Import DmrVBM_Blender addon.
 	- Preferences > Add-ons > Install
