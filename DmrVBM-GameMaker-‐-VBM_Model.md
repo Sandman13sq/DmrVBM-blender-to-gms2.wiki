@@ -1,10 +1,31 @@
 # VBM_Model
 
+Contains array of VBM_Mesh, VBM_Animations, and bone data. Created and returned when using `OpenVBM()`.  
+VBM_Mesh contains dynamic data, and must be freed when not in use via VBM_Model.Clear() or `VBMFree(model)`.
 
->Methods listed with a trailing `&` can be chained (the method returns `self`)  
->Ex: treat.Open("model.vbm").Freeze();
+Example of VBM_Model function calls (See [Quick Start Guide](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/quick-start-guide) for detailed process):
+```
+// Create Event
+model = OpenVBM("treat.vbm");
+animator = model.CreateAnimator();
+texturesprite = sprite_add("treat_texture.png", 1, false, false, 0, 0);
+texture = sprite_get_texture(texturesprite, 0);
+
+// Draw Event
+model.Submit(pr_trianglelist, texture);
+
+// Clean Event
+VBMFree(model);
+sprite_delete(texturesprite);
+```
 
 ## VBM_Model
+
+Methods listed with a trailing `&` can be chained (the method returns `self`)  
+Ex: 
+```
+treat.Open("model.vbm").Freeze();
+```
 
 ---
 ### Data
