@@ -13,3 +13,4 @@ When exporting outside of queues, calculated data can be set to save within the 
 	- Enabling caching saves exported mesh data for the given format in the object.
 	- Enabling recent saves export dialog parameters in the object.
 - `Data Files Path` sets the starting path to prepend to exports.
+	- Queue paths that make use of this field will show "<DATA_PATH>" in the path string.
