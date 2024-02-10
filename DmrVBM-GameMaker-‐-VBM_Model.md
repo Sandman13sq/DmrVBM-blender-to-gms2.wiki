@@ -1,8 +1,80 @@
 # VBM_Model
 
 
+>Methods listed with a trailing `&` can be chained (the method returns `self`)  
+>Ex: treat.Open("model.vbm").Freeze();
+
 ## VBM_Model
 
+---
+### Data
+
+**Open(`path`, `flags`)**
+>Reads vbm file at `path` with given `flags`.  
+>Flags are constants starting with header `VBM_IMPORTFLAG_...`  
+>- `VBM_IMPORTFLAG_FREEZE` - Freezes all loaded mesh buffers.
+>- `VBM_IMPORTFLAG_MERGE` - Merges added buffers into one mesh.
+
+**Duplicate()**
+>Returns a deep copy of the model struct.
+
+**Clear()**
+>Removes all dynamic data from model including vertex buffers, vertex formats, structs, etc.  
+>This function is called before removing struct from memory when calling [VBM_Free()]()
+
+**ClearMeshes()**
+>Removes all mesh data from model.
+
+**ClearBones()**
+>Removes all bone data from model and resets related arrays.
+
+**ClearAnimations()**
+>Removes all animation data from model.
+
+---
+### Meshes
+
+**Freeze()** &
+>Freezes all vertex buffers for all meshes in model.
+
+**Submit(`primitive_type`, `texture`)** &
+>Submits all mesh vertex buffers with given `primitive_type` and `texture`.  
+>Meshes with `visible` set to false will be skipped.
+
+**SubmitIndex(`index`, `primitive_type`, `texture`)** &
+>Submits mesh at `index` using given `primitive_type` and `texture`.  
+
+**SubmitName(`meshname`, `primitive_type`, `texture`)** &
+>Submits meshes matching `name` using given `primitive_type` and `texture`.  
+
+**VisibleSet(`visible`)** &
+>Sets visible state to `visible` for all meshes.
+
+**VisibleSetIndex(`meshindex`, `visible`)** &
+>Sets visible state of mesh at `meshindex` to `visible`.
+
+**VisibleSetName(`meshname`, `visible`)** &
+>Sets visible state of meshes matching `meshname` to `visible`.
+
+**VisibleToggleIndex(`meshindex`)** &
+>Toggles visible state of mesh at `meshindex`.
+
+**VisibleToggleName(`meshname`, `prioritize_visible`=false)** &
+>Toggles visible state of meshes matching `meshname`.  
+>If `prioritize_visible` is true, non-visible meshes will be set to on first, then off.  
+>If `prioritize_visible` is false, visible meshes will be set to off first, then on.  
+
+---
+### Animations
+
+**BakeAnimations()** &
+>Bakes all model animations to intermediate poses using the model's bone name order.
+
+**CreateAnimator(`num_layers`=1)**
+>Creates, stores, and returns new VBM_Animator initialized with `num_layers` layers fitted for model.  
+>Animations stored in model are automatically added to animator.
+
+---
 ### Accessors
 
 **MeshCount()**
@@ -52,6 +124,5 @@
 
 **AnimationFind(`_animationname`)**
 >Returns first animation found with name `_animationname`.
----
-### 
+
 
