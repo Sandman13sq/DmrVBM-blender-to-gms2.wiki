@@ -16,10 +16,7 @@
 
 ## Game Maker Package
 ### [VBM_Model](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-GameMaker-%E2%80%90-VBM_Model)
-### [VBM_Mesh]()
-### [VBM_Animation]()
 ### [VBM_Animator]()
-### [VBM_Animator_Layer]()
 
 ---
 # Tutorials
