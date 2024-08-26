@@ -1,5 +1,7 @@
 NOTE: This wiki page is a work-in-progress. Incomplete pages will link back to this guide
 
+This has NOT yet been updated for v1.4. See the `vbm_tutorials.zip` GM project on the [latest release](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/releases/tag/v1.4-BETA) for samples of how to load and render models.
+
 # == Importing model from Blender to Game Maker ==
 
 The purpose of this guide is to show the minimum effort needed to get a model from Blender showing up in a Game Maker project using DmrVBM.  
