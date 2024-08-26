@@ -1,7 +1,5 @@
 NOTE: This wiki page is a work-in-progress. Incomplete pages will link back to this guide
 
-This has NOT yet been updated for v1.4. See the `vbm_tutorials.zip` GM project on the [latest release](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/releases/tag/v1.4-BETA) for samples of how to load and render models.
-
 # == Importing model from Blender to Game Maker ==
 
 The purpose of this guide is to show the minimum effort needed to get a model from Blender showing up in a Game Maker project using DmrVBM.  
@@ -35,7 +33,7 @@ For details on the features of DmrVBM, see the [DmrVBM Wiki](https://github.com/
 	- Click "Save Preferences" with the hamburger menu on the bottom-left
 
 - For extra debugging info, on the menu bar go to Window > Toggle System Console
-	- On MacOS, Blender has to be run from the terminal to see console output.
+	- On MacOS and Linux, Blender has to be run from the terminal to see console output.
   
 ![Import Addon](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_addon.gif)
 
@@ -54,7 +52,8 @@ For details on the features of DmrVBM, see the [DmrVBM Wiki](https://github.com/
 ## Game Maker - Load Model and Render to Screen
 - Back to Game Maker, in the object's Create event, load your saved vbm file:
 ```
-vbm = OpenVBM("model.vbm");	// Reads vbm data from file
+vbm = VBM_Model_Create();	// Initialize model data
+VBM_OpenVBM("model.vbm", vbm);	// Reads vbm data from file into model
 ```
 - Define projection and view matrices in the Create event too:
 ```
@@ -78,7 +77,7 @@ matview = matrix_build_lookat(
 matrix_set(matrix_projection, matproj);	// View > Screen
 matrix_set(matrix_view, matview);	// World > View
 
-vbm.Submit();	// Draw Model
+VBM_Model_Submit(vbm, VBM_SUBMIT_TEXNONE);	// Draw with no texture (white)
 ```
 ![Object Events](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_objectevents.png)
 
@@ -106,12 +105,13 @@ gpu_pop_state();	// Restore last saved GPU state
 
 ![GPU Render](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_gpu.png)
 
-- Game Maker works with a -Y Up coordinate system, which makes sense for 2D, but doesn't help for 3D.
+- Game Maker's matrix functions work with a -Y Up coordinate system, which makes sense for 2D, but doesn't help for 3D.
 - For this guide's purposes, we can fix this by negating the aspect ratio for the projection matrix:
+	- This correction is necessary on Windows devices but may not be for others. For example, Linux works without negating aspect.
 ```
 matproj = matrix_build_projection_perspective_fov(
 	50,	// Field of View
-	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Negative for y-flip
+	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Negate for y-flip
 	0.2,	// Geometry BELOW this distance from the camera will not be drawn.
 	100	// Geometry ABOVE this distance from the camera will not be drawn
 	);
@@ -122,7 +122,7 @@ matproj = matrix_build_projection_perspective_fov(
 We can transform the model by changing the world matrix:
 - In the Create event, add this line:
 ```
-matwrld = matrix_build_identity();
+matwrld = matrix_build_identity();	// Matrix to transform model
 ```
 - Add a Step event to the object and insert this block:
 ```
@@ -158,23 +158,16 @@ If you have rigged models with an animation to demo, see below.
 ## Blender - Exporting Models with Animations
 
 - To export models with skeletal animations, they must be rigged beforehand
-	- VBM's soft bone limit is 128. This can be adjusted by changing the `VBM_MATPOSEMAX` macro in the `scr_dmrvbm` script to a different value.
-
-- Select your rig armature and set its action through the `Dope Sheet` area.
-- In DmrVBM under scene properties, click the push down arrow to add the action to the armature's action list.
-
-![Set Animation](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_setanim.gif)
-
+	- VBM's soft bone limit is 192 (up from 128). This can be adjusted by changing the `VBM_BONELIMIT` macro in the `scr_dmrvbm` script to a different value.
+	- The 'VBM Rig' panel in the 3D Viewport provides access to an object's rig's action property.
 - To export bone indices and weights, the format must be updated to include them.
 	- Add a `Bone Indices` attribute to the format
 	- Add a `Weights` attribute to the format
 
-![Rig Attributes](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_rigattributes.gif)
+![Set Animation](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_setanim.gif)
 
-- Select the model objects and export the VBM file. The action should appear as part of the "Checkout" section
+- Select the model objects and export the VBM file. Armatures with actions automatically include their action in export.
 	- Make sure that `Meshes`, `Skeleton`, and `Animations` are all enabled on the top of the dialog options
-	- The delimiter options trims names using hyphens ("-") by default, so "treat-walk" would become just "walk". 
-		- To disable this behavior, remove the hyphen from the delimiter options under the "Checkout" section of the export dialog
 
 ![Animation in Checkout](https://github.com/Dreamer13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-blender_exportanim.gif)
 
@@ -196,7 +189,7 @@ attribute vec4 in_Weight;	// (w0,w1,w2,w3)
 varying vec2 v_vTexcoord;
 varying vec4 v_vColour;
 
-uniform mat4 u_bonetransforms[128];	// Passed in via shader_set_uniform_matrix_array()
+uniform mat4 u_bonetransforms[192];	// Passed in via shader_set_uniform_matrix_array()
 
 void main()
 {
@@ -220,23 +213,25 @@ void main()
 
 - In the object's Create Event, add these lines after loading the model:
 ```
-animator = vbm.CreateAnimator();	// Instances an animator to animate vbm
-animator.PlayAnimation("walk");	// <-- Name of your animation goes here
-
+animator = VBM_Animator_Create();	// Instances an animator to animate vbm
+VBM_Animator_FromModel(animator, vbm);	// Pull animations and skeleton from model
+VBM_Animator_PlayAnimationIndex(animator, 0, 0);	// Play the 0th animation on layer 0
 u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find uniform handle to set bone transforms
 ```
 
-- Add this to the Step Event:
+- In the Step Event, replace the `matwrld` matrix transform with updates to the animator:
 ```
-animator.Update(1);	// Update model animation
+// Rotate model using program's time value
+VBM_Animator_SetRootTransform(animator, 0, 0, 0, 0, 0, current_time / 30 * (pi/180), 1, 1, 1);	// Set transform of model
+VBM_Animator_Update(animator, 1.0);	// Update model animation
 ```
 
-- And finally, replace the `vbm.Submit()` line with this block:
+- And finally, replace the `VBM_Model_Submit()` line with this block:
 ```
 shader_set(Shader1);	// Set active shader to bone shader
-shader_set_uniform_matrix_array(u_bonetransforms, animator.OutputPose());	// Sets uniform for shader
+shader_set_uniform_matrix_array(u_bonetransforms, VBM_Animator_GetMat4FinalArray(animator));	// Sets uniform for shader
 
-vbm.Submit();	// Draw Model
+VBM_Model_Submit(vbm, VBM_SUBMIT_TEXNONE);	// Draw Model
 
 shader_reset();	// Reset to Native GM shader
 ```
@@ -246,7 +241,6 @@ shader_reset();	// Reset to Native GM shader
 ![Vertex Shader Code](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-gms_shader.png)
 
 - Run the game
-	- If the model is in its base pose with no animation, either the animation did not get exported or the key used in `PlayAnimation()` was not found.
 
 ![Treat Walking](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/blob/main/images/quickstart/quickstart-run_animation.gif)
 
@@ -258,27 +252,29 @@ shader_reset();	// Reset to Native GM shader
 ```
 /// @description 
 
-vbm = OpenVBM("model.vbm");	// Opens and returns VBM struct
-animator = vbm.CreateAnimator();	// Instances an animator to animate vbm
-animator.PlayAnimation("walk");
+vbm = VBM_Model_Create();	// Initialize model data
+VBM_OpenVBM("model.vbm", vbm);	// Reads vbm data from file into model
 
+animator = VBM_Animator_Create();	// Instances an animator to animate vbm
+VBM_Animator_FromModel(animator, vbm);	// Pull animations and skeleton from model
+VBM_Animator_PlayAnimationIndex(animator, 0, 0);	// Play the 0th animation on layer 0
 u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find uniform handle to set bone transforms
 
 matproj = matrix_build_projection_perspective_fov(
 	50,	// Field of View
-	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Negative for y-flip
+	-window_get_width()/window_get_height(),	// Pixel Aspect ratio. Negate for y-flip
 	0.2,	// Geometry BELOW this distance from the camera will not be drawn.
 	100	// Geometry ABOVE this distance from the camera will not be drawn
 	);
 
 // Appropriate location differs per model size. Feel free to adjust
 matview = matrix_build_lookat(
-	0, -3, 1,	// Camera Location
+	0, -3, 1,	// Camera Eye Location
 	0, 0, 1,	// Camera Direction Target. Where to look.
 	0, 0, 1		// Camera Up Vector
 	);
 
-matwrld = matrix_build_identity();
+//matwrld = matrix_build_identity();	// Matrix to transform model
 
 ```
 
@@ -287,13 +283,8 @@ matwrld = matrix_build_identity();
 /// @description 
 
 // Rotate model using program's time value
-matwrld = matrix_build(
-	0, 0, 0,
-	0, 0, current_time / 30,
-	1, 1, 1
-);
-
-animator.Update(1);	// Update model animation
+VBM_Animator_SetRootTransform(animator, 0, 0, 0, 0, 0, current_time / 30 * (pi/180), 1, 1, 1);	// Set transform of model
+VBM_Animator_Update(animator, 1.0);	// Update model animation
 ```
 
 * Draw Event
@@ -307,14 +298,15 @@ gpu_set_cullmode(cull_clockwise);	// Only draw front-facing triangles
 
 matrix_set(matrix_projection, matproj);	// View > Screen
 matrix_set(matrix_view, matview);	// World > View
-matrix_set(matrix_world, matwrld);	// Model -> World
+//matrix_set(matrix_world, matwrld);	// Model -> World (Set in Step Event with VBM_Animator_SetRootTransform)
 
 shader_set(Shader1);	// Set active shader to bone shader
-shader_set_uniform_matrix_array(u_bonetransforms, animator.OutputPose());	// Sets uniform for shader
+shader_set_uniform_matrix_array(u_bonetransforms, VBM_Animator_GetMat4FinalArray(animator));	// Sets uniform for shader
 
-vbm.Submit();	// Draw Model
+VBM_Model_Submit(vbm, VBM_SUBMIT_TEXNONE);	// Draw Model
 
 shader_reset();	// Reset to Native GM shader
+
 gpu_pop_state();	// Restore last saved GPU state
 
 matrix_set(matrix_projection, camera_get_proj_mat(view_camera[view_current]));	// Reset projection
@@ -336,7 +328,7 @@ attribute vec4 in_Weight;	// (w0,w1,w2,w3)
 varying vec2 v_vTexcoord;
 varying vec4 v_vColour;
 
-uniform mat4 u_bonetransforms[128];	// Passed in via shader_set_uniform_matrix_array()
+uniform mat4 u_bonetransforms[192];	// Passed in via shader_set_uniform_matrix_array()
 
 void main()
 {
