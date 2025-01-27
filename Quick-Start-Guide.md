@@ -214,7 +214,6 @@ void main()
 - In the object's Create Event, add these lines after loading the model:
 ```
 animator = VBM_Animator_Create();	// Instances an animator to animate vbm
-VBM_Animator_FromModel(animator, vbm);	// Pull animations and skeleton from model
 VBM_Animator_PlayAnimationIndex(animator, 0, 0);	// Play the 0th animation on layer 0
 u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find uniform handle to set bone transforms
 ```
@@ -223,7 +222,7 @@ u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find unif
 ```
 // Rotate model using program's time value
 VBM_Animator_SetRootTransform(animator, 0, 0, 0, 0, 0, current_time / 30 * (pi/180), 1, 1, 1);	// Set transform of model
-VBM_Animator_Update(animator, 1.0);	// Update model animation
+VBM_Animator_Update(animator, vbm, 1.0);	// Update model animation
 ```
 
 - And finally, replace the `VBM_Model_Submit()` line with this block:
@@ -256,7 +255,6 @@ vbm = VBM_Model_Create();	// Initialize model data
 VBM_OpenVBM("model.vbm", vbm);	// Reads vbm data from file into model
 
 animator = VBM_Animator_Create();	// Instances an animator to animate vbm
-VBM_Animator_FromModel(animator, vbm);	// Pull animations and skeleton from model
 VBM_Animator_PlayAnimationIndex(animator, 0, 0);	// Play the 0th animation on layer 0
 u_bonetransforms = shader_get_uniform(Shader1, "u_bonetransforms");	// Find uniform handle to set bone transforms
 
@@ -284,7 +282,7 @@ matview = matrix_build_lookat(
 
 // Rotate model using program's time value
 VBM_Animator_SetRootTransform(animator, 0, 0, 0, 0, 0, current_time / 30 * (pi/180), 1, 1, 1);	// Set transform of model
-VBM_Animator_Update(animator, 1.0);	// Update model animation
+VBM_Animator_Update(animator, vbm, 1.0);	// Update model animation
 ```
 
 * Draw Event
