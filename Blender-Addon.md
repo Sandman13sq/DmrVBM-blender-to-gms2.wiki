@@ -12,7 +12,10 @@ DmrVBM v1.5 uses a collection-based design, meaning models and model data is org
     - Link collections in Blender by click-dragging a collection to another and holding the `Ctrl` key when releasing the mouse click.
     - The parent collections settings will be applied when creating the vbm file using content in the child collection.
     - To prevent the same collection being exported more than once in a pass, linked collections should NOT be marked for export.
-
+- Elements with names starting with a non-alphanumeric character (`[0-9]` + `[A-Z]` + `[a-z]`) will be omitted from export.
+    - This affects collections, objects, meshes, and modifiers.
+    - `Armature` modifier is omitted when exporting with `BON` and/or `WEI` attributes.
+    - Blender's outliner sorts based on character's ascii index: `.` > `[0-9]` > `A-Z` > `a-z` > `|` > `~` 
 
 # `CLL` - Collection Tab
 <img width="350" height="433" alt="image" src="https://github.com/user-attachments/assets/1dc7b998-3271-4b6b-b402-63742f1d7cc6" />
