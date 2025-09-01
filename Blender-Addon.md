@@ -58,6 +58,25 @@ Internal python scripts can be set to run per mesh when exporting.
 - Export Enabled - Object is included in export.
 - Is Collision - Object will export as a Prism type instead of Mesh.
 
+# `MTL` Material Tab
+<img width="456" height="347" alt="image" src="https://github.com/user-attachments/assets/b4f937f9-9c37-4bfa-ba84-83b534f136c5" />
+
+- `Fix Materials` - Aligns material node positions and resets Image node names to default ("Image Texture").
+- `Texture Padding` - Pads edges of pixels in selected texture to fill in alpha gaps.
+
+## Material Overrides
+List to manage material overrides, where source materials on the left will be replaced with the override on the right on export.
+- `Add / Remove` - Adds or removes override at current index.
+- `Clear Checksum` - Resets cache for material images.
+
+## Material Render Parameters
+Each material has render parameters to change the draw state when rendering:
+- Material Name - Name of material
+- Shader Name - Name of shader to use when rendering with material. Uses shader set in scene tab by default.
+- Texture - First texture to export with material.
+    - Material also exports with texture node's interpolation and extrapolation settings.
+- Transparency Flag - Uses gpu blending when rendering with material if active.
+
 
 
 
