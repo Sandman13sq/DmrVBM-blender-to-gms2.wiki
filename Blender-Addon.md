@@ -1,5 +1,6 @@
-## Organized by Collection
-<img alt="wiki_collectionlinking" src="https://github.com/user-attachments/assets/266d2330-3209-4bb8-9fba-9be3094cfb62" />
+# Organized by Collection
+<img alt="image" src="https://github.com/user-attachments/assets/137df09d-e828-4f6c-a40a-7f2c850953f9" />
+
 
 DmrVBM v1.5 uses a collection-based design, meaning models and model data is organized by collection.
 - Collections can be marked for export. Marked collections will create a .vbm file when running the `Export Collection` operator.
@@ -13,11 +14,11 @@ DmrVBM v1.5 uses a collection-based design, meaning models and model data is org
     - To prevent the same collection being exported more than once in a pass, linked collections should NOT be marked for export.
 
 
-## `CLL` Tab
-<img width="379" height="251" alt="image" src="https://github.com/user-attachments/assets/a8d12615-d5a1-4d32-ad11-56d2866211a9" />
+# `CLL` - Collection Tab
+<img width="350" height="433" alt="image" src="https://github.com/user-attachments/assets/1dc7b998-3271-4b6b-b402-63742f1d7cc6" />
 
-### Vertex Format
-Each collection defines a format for the mesh content to export vertices with. All attributes can be set to export as bytes instead of floats format, where padding will be added to keep the format 4-byte aligned.
+## Vertex Format
+Each collection defines a format for the mesh content to export vertices with. All attributes can be set to export as bytes instead of floats , where padding will be added to keep the format 4-byte aligned.
 Formats are defined through a list of pre-determined attributes in order:
 - <img width="20" height="20" alt="image" src="https://github.com/user-attachments/assets/8584d726-29b3-41f1-abbd-a353a97f5571" /> `POS` Position - 3D location of a vertex.
 - <img width="20" height="20" alt="image" src="https://github.com/user-attachments/assets/98149fd6-7b2c-4fda-a959-0abb0b4095e3" /> `NOR` Normal - Normal vector of a vertex. Points outward from surface. Used for lighting in shaders.
@@ -30,5 +31,37 @@ Formats are defined through a list of pre-determined attributes in order:
 - `WEI` Weight - Bone weight for vertex skinning. Used for skeletal animations.
 - `GRO` Group - Vertex group value(s) of vertex. Uses default value if group with name is not found in object.
 
-## Naming Hints
+Game Maker's native format and default format for collections is: `POS3f COL4b UV2f`
+
+# `OBJ` - Object Tab
+<img width="353" height="526" alt="image" src="https://github.com/user-attachments/assets/1b1d7f80-8c87-416b-89eb-4e15f067eebc" />
+
+## Mesh Scripts
+Internal python scripts can be set to run per mesh when exporting. 
+- `Pre Script` runs before applying modifiers. 
+- `Post Script` runs after applying modifiers.
+- Before running the script, the export object is selected alone and made the active object, accessed using `context.active_object`.
+
+## Grouping and Naming
+- `Use Material Names` appends the material name to the object when exporting.
+- `Merge Meshes` joins meshes with names that match after truncating characters following and including "."
+    - Ex: `"PoppieWear.top"` and `"PoppieWear.shorts"` will be merged into one object `"PoppieWear"`.
+
+## List Buttons
+- `Extended Info` - Displays extra info in item list.
+- `Move Up / Move Down` - Moves object at index up or down in list. Only works if object is directly parented to the active collection.
+- `Rename Objects` - Renames objects with the pattern `<collection_name>/<object_name>` while truncating characters past ".".
+- `Clear Checksum` - Resets cache data from exports. Use if models are exporting without changes made in Blender.
+
+## Active Object Settings
+- Layer Mask - Used to group objects for access during runtime. 8 layers is shown by default, but more can be shown by changing the display count in the scene tab (Cog symbol.)
+- Export Enabled - Object is included in export.
+- Is Collision - Object will export as a Prism type instead of Mesh.
+
+
+
+
+
+
+
 
