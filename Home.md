@@ -7,20 +7,8 @@
 
 # Features
 
-## Blender Add-On
-### [Export Dialog](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Dialog)
-### [Vertex Formats](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Vertex-Formats)
-### [Queues](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Export-Queues)
-### [Repeat Exports](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Repeat-Exports) 
-### [Dissolve Tree](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-Blender-%E2%80%90-Dissolve-Tree)
+## [Blender Add-On](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/Blender-Addon)
 
 ## Game Maker Package
 ### [VBM_Model](https://github.com/Sandman13sq/DmrVBM-blender-to-gms2/wiki/DmrVBM-GameMaker-%E2%80%90-VBM_Model)
-### [VBM_Animator]()
 
----
-# Tutorials
-### [Tutorial 1 - Triangle]()
-### [Tutorial 2 - Loading VB]()
-### [Tutorial 3 - Shader]()
-### [Tutorial 4 - Animation]() 
